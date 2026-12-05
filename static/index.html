@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Local Tweet App — Following</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="/" aria-label="Tweetpad home">
+          <span class="brand-mark" aria-hidden="true">t.</span>
+          <span>tweet<span class="brand-light">pad</span></span>
+        </a>
+        <nav>
+          <a class="nav-link active" href="#timeline">
+            <span class="nav-icon" aria-hidden="true">◉</span> Following
+          </a>
+          <a class="nav-link" href="#compose">
+            <span class="nav-icon" aria-hidden="true">✎</span> Compose
+          </a>
+          <a class="nav-link" href="#people">
+            <span class="nav-icon" aria-hidden="true">◎</span> Find people
+          </a>
+        </nav>
+        <div class="sidebar-note">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Local profiles</span>
+        </div>
+        <div class="sidebar-footer">Your thoughts, shared locally.</div>
+      </aside>
+
+      <main class="main-content">
+        <section class="auth-panel card" id="auth-panel" aria-labelledby="auth-title">
+          <p class="eyebrow">YOUR LOCAL COMMUNITY</p>
+          <h1 id="auth-title">Welcome to Tweetpad</h1>
+          <p class="page-subtitle" id="auth-subtitle">Sign in to see posts from people you follow.</p>
+          <div class="auth-tabs" role="group" aria-label="Account action">
+            <button class="auth-tab active" id="login-mode" type="button">Sign in</button>
+            <button class="auth-tab" id="register-mode" type="button">Create account</button>
+          </div>
+          <form id="auth-form">
+            <label for="auth-username">Username</label>
+            <input id="auth-username" name="username" type="text" minlength="3" maxlength="24" autocomplete="username" required>
+            <div id="display-name-field" hidden>
+              <label for="display-name">Display name</label>
+              <input id="display-name" name="display_name" type="text" maxlength="40" autocomplete="nickname">
+            </div>
+            <label for="auth-password">Password</label>
+            <input id="auth-password" name="password" type="password" minlength="12" maxlength="128" autocomplete="current-password" required>
+            <p class="form-hint" id="password-hint" hidden>Use at least 12 characters.</p>
+            <button class="post-button auth-submit" id="auth-submit" type="submit">Sign in</button>
+          </form>
+          <p class="notice" id="auth-notice" role="status" aria-live="polite" hidden></p>
+          <p class="auth-footnote">Accounts and posts stay in this local app.</p>
+        </section>
+
+        <div id="app-content" hidden>
+          <header class="page-header">
+            <div>
+              <p class="eyebrow">YOUR LOCAL COMMUNITY</p>
+              <h1>Following</h1>
+              <p class="page-subtitle" id="profile-label"></p>
+            </div>
+            <div class="header-actions">
+              <button class="refresh-button" id="refresh-button" type="button" aria-label="Refresh posts">
+                <span aria-hidden="true">↻</span>
+              </button>
+              <button class="logout-button" id="logout-button" type="button">Sign out</button>
+            </div>
+          </header>
+
+          <section class="composer card" id="compose" aria-labelledby="composer-title">
+            <div class="section-heading">
+              <div class="avatar avatar-compose" id="profile-avatar" aria-hidden="true">Y</div>
+              <div>
+                <h2 id="composer-title">Share a thought</h2>
+                <p>Your post appears in the timelines of people who follow you.</p>
+              </div>
+            </div>
+            <form id="tweet-form">
+              <label class="sr-only" for="tweet-text">Write a post</label>
+              <textarea id="tweet-text" name="text" maxlength="280" placeholder="What’s on your mind?" required></textarea>
+              <div class="composer-footer">
+                <span class="character-count" id="character-count">0 / 280</span>
+                <button class="post-button" id="post-button" type="submit">
+                  <span>Post</span><span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </form>
+            <p class="notice" id="notice" role="status" aria-live="polite" hidden></p>
+          </section>
+
+          <section class="people-section card" id="people" aria-labelledby="people-title">
+            <div class="people-heading">
+              <div>
+                <p class="eyebrow">GROW YOUR TIMELINE</p>
+                <h2 id="people-title">People to follow</h2>
+              </div>
+              <span class="timeline-caption">Local profiles</span>
+            </div>
+            <div id="user-list" class="user-list" aria-live="polite">
+              <div class="state-card"><span class="loader" aria-hidden="true"></span> Loading profiles…</div>
+            </div>
+          </section>
+
+          <section class="timeline-section" id="timeline" aria-labelledby="timeline-title">
+            <div class="timeline-heading">
+              <div>
+                <p class="eyebrow">THE LATEST</p>
+                <h2 id="timeline-title">Your timeline <span class="post-count" id="post-count"></span></h2>
+              </div>
+              <div class="feed-tabs" role="group" aria-label="Post view">
+                <button class="feed-tab active" data-feed="following" type="button">Following</button>
+                <button class="feed-tab" data-feed="mine" type="button">My posts</button>
+              </div>
+            </div>
+            <div id="timeline-posts" class="timeline" aria-live="polite">
+              <div class="state-card"><span class="loader" aria-hidden="true"></span> Loading posts…</div>
+            </div>
+          </section>
+          <footer class="page-footer">Posts are stored locally on this device.</footer>
+        </div>
+      </main>
+    </div>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
